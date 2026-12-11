@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemes operatius i Linux</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e32;--panel2:#182943;--text:#edf4ff;--muted:#a9bad1;--accent:#65d6ad;--blue:#77b7ff}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(140deg,#09111f,#10233b);color:var(--text);line-height:1.65}
+header{padding:62px 20px 46px;text-align:center;background:radial-gradient(circle at top,#23466b 0,#10233b 55%,transparent 100%)}
+header .tag{display:inline-block;border:1px solid #65d6ad88;color:var(--accent);padding:5px 13px;border-radius:30px;font-size:.85rem;letter-spacing:1px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:20px 0 12px}
+header p{max-width:680px;margin:auto;color:var(--muted);font-size:1.08rem}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:#08111feF;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff18}
+nav a{color:var(--text);text-decoration:none;padding:9px 14px;border-radius:9px;font-size:.95rem}
+nav a:hover{background:#203955;color:var(--accent)}
+main{max-width:1050px;margin:36px auto;padding:0 20px}
+section{background:var(--panel);border:1px solid #ffffff16;border-radius:18px;padding:30px;margin:24px 0;box-shadow:0 15px 40px #0002}
+h2{font-size:1.7rem;margin:0 0 14px;color:var(--accent)}
+h3{color:var(--blue);margin-top:24px}
+.lead{font-size:1.1rem;color:#dce8f8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:20px}
+.card{background:var(--panel2);padding:17px;border-radius:13px;border:1px solid #ffffff12}
+.card b{color:var(--accent);display:block;margin-bottom:5px}
+.note{border-left:4px solid var(--accent);padding:12px 16px;background:#65d6ad12;border-radius:0 10px 10px 0;color:#d9f7ec}
+.layers{display:flex;flex-direction:column;align-items:center;gap:8px;margin:25px auto;max-width:680px}
+.layer{padding:13px 18px;text-align:center;border-radius:10px;font-weight:bold;border:1px solid #ffffff35;box-shadow:0 5px 14px #0002}
+.l1{width:100%;background:#285b74}.l2{width:90%;background:#286d70}.l3{width:80%;background:#397c65}.l4{width:70%;background:#557c58}.l5{width:60%;background:#806f49}
+.caption{font-size:.9rem;color:var(--muted);text-align:center}
+.tree{display:flex;flex-direction:column;align-items:center;gap:14px;margin:25px 0}
+.root{background:#286d70;padding:13px 30px;border-radius:12px;font-weight:bold}
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.branch{background:var(--panel2);border:1px solid #ffffff25;border-radius:12px;padding:16px;text-align:center}
+.branch strong{color:var(--accent);font-size:1.1rem}
+.branch p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
+footer{text-align:center;color:var(--muted);padding:28px 15px;font-size:.9rem}
+@media(max-width:650px){.branches{grid-template-columns:1fr}section{padding:22px 18px}nav a{font-size:.85rem;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<span class="tag">INFORMÀTICA · BATXILLERAT</span>
+<h1>Sistemes operatius<br>i famílies de Linux</h1>
+<p>Una introducció visual a la funció d'un sistema operatiu, la seua estructura interna i les principals famílies de distribucions Linux.</p>
+</header>
+<nav aria-label="Menú principal">
+<a href="#definicio">Definició posicional</a>
+<a href="#capes">Esquema de capes</a>
+<a href="#families">Famílies de Linux</a>
+</nav>
+<main>
+<section id="definicio">
+<h2>1. Definició posicional de sistema operatiu</h2>
+<p class="lead">Un sistema operatiu (SO) és el programari principal d'un ordinador o dispositiu electrònic. Gestiona el maquinari i proporciona serveis als programes d'aplicació. És l'intermediari entre l'usuari, les aplicacions i el maquinari.</p>
+<div class="grid">
+<div class="card"><b>Gestió de processos</b>Decideix quins programes s'executen i quan, i reparteix el temps del processador.</div>
+<div class="card"><b>Gestió de memòria</b>Assigna i allibera memòria RAM als programes.</div>
+<div class="card"><b>Fitxers i emmagatzematge</b>Organitza les dades en fitxers i carpetes.</div>
+<div class="card"><b>Gestió de dispositius</b>Controla teclat, pantalla, discs, impressores i xarxa mitjançant controladors.</div>
+<div class="card"><b>Usuaris i seguretat</b>Controla els permisos i els accessos al sistema.</div>
+<div class="card"><b>Interfície d'usuari</b>Permet interactuar amb el sistema per línia d'ordres o mitjançant un entorn gràfic.</div>
+</div>
+<h3>Posició del sistema operatiu</h3>
+<div class="layers">
+<div class="layer l1">USUARI</div>
+<div class="layer l2">APLICACIONS</div>
+<div class="layer l3">SISTEMA OPERATIU</div>
+<div class="layer l4">CONTROLADORS I GESTIÓ DEL MAQUINARI</div>
+<div class="layer l5">MAQUINARI</div>
+</div>
+<p class="caption">El sistema operatiu se situa entre les aplicacions i el maquinari, oferint una manera comuna i segura d'utilitzar els recursos.</p>
+<div class="note"><b>Per què és important?</b> Sense un SO, cada programa hauria de comunicar-se directament amb el maquinari. El sistema operatiu simplifica aquesta tasca i permet executar diverses aplicacions alhora.</div>
+</section>
+<section id="capes">
+<h2>2. Esquema de capes: «la ceba»</h2>
+<p>El model de capes representa el sistema com una sèrie de nivells. Cada capa utilitza els serveis de la capa inferior i ofereix funcionalitats a la capa superior. Es pot imaginar com una ceba formada per capes concèntriques.</p>
+<div class="layers">
+<div class="layer l1">USUARI I APLICACIONS</div>
+<div class="layer l2">INTERFÍCIE I UTILITATS DEL SISTEMA</div>
+<div class="layer l3">CRIDES AL SISTEMA</div>
+<div class="layer l4">NUCLI (KERNEL)</div>
+<div class="layer l5">MAQUINARI</div>
+</div>
+<p class="caption">Esquema conceptual simplificat de les capes d'un sistema operatiu.</p>
+<div class="grid">
+<div class="card"><b>Usuari i aplicacions</b>Programes amb què treballa la persona usuària.</div>
+<div class="card"><b>Interfície i utilitats</b>Eines gràfiques o de terminal que faciliten l'ús del sistema.</div>
+<div class="card"><b>Crides al sistema</b>Via perquè les aplicacions sol·liciten serveis al nucli.</div>
+<div class="card"><b>Nucli (kernel)</b>Part central del SO: gestiona processos, memòria i dispositius.</div>
+<div class="card"><b>Maquinari</b>Components físics: CPU, memòria, discs i perifèrics.</div>
+</div>
+</section>
+<section id="families">
+<h2>3. Esquema de les famílies de Linux</h2>
+<p>Linux és el nucli que utilitzen moltes distribucions. Una distribució combina el nucli amb programes, eines i un sistema de gestió de paquets. Les distribucions es poden agrupar en famílies segons el seu origen i les eines que utilitzen.</p>
+<div class="tree">
+<div class="root">Distribucions GNU/Linux</div>
+<div class="branches">
+<div class="branch"><strong>Família Debian</strong><p>Debian · Ubuntu · Linux Mint · Kali Linux</p><p>Habitualment utilitza paquets DEB i APT.</p></div>
+<div class="branch"><strong>Família Red Hat</strong><p>Red Hat Enterprise Linux · Fedora · Rocky Linux</p><p>Utilitza paquets RPM i eines com DNF.</p></div>
+<div class="branch"><strong>Família independent i altres</strong><p>Arch Linux · Manjaro · openSUSE · Gentoo</p><p>Tenen eines i sistemes de paquets propis o diferenciats.</p></div>
+</div>
+</div>
+<div class="note">Aquest esquema és orientatiu: hi ha moltes més distribucions i algunes deriven d'altres distribucions de la mateixa família.</div>
+<h3>Què vol dir GNU?</h3>
+<p><b>GNU</b> és l'acrònim recursiu de <i>GNU's Not Unix</i> («GNU no és Unix»). El projecte GNU promou un sistema operatiu i eines de programari lliure.</p>
+</section>
+</main>
+<footer>Treball de sistemes operatius · Pàgina web estàtica en HTML i CSS</footer>
+</body>
+</html>
